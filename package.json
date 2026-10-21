@@ -1,0 +1,97 @@
+{
+  "name": "@cass/siwc-kit",
+  "version": "0.2.0",
+  "description": "Local ChatGPT plan integration kit with TypeScript and Python clients, starters, and an agent skill.",
+  "type": "module",
+  "license": "SEE LICENSE IN LICENSE",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "create-siwc-app": "bin/create.mjs",
+    "siwc-python-runtime": "bin/python-runtime.mjs"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./electron": {
+      "types": "./dist/electron.d.ts",
+      "import": "./dist/electron.js"
+    },
+    "./react": {
+      "types": "./vendor/react/dist/index.d.ts",
+      "import": "./vendor/react/dist/index.js"
+    },
+    "./styles.css": "./vendor/react/dist/styles.css"
+  },
+  "files": [
+    "dist",
+    "vendor",
+    "bin",
+    "templates",
+    "skills",
+    "README.md",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md",
+    "docs",
+    "python/pyproject.toml",
+    "python/README.md",
+    "python/LICENSE",
+    "python/THIRD_PARTY_NOTICES.md",
+    "python/src/siwc_kit/*.py",
+    "python/src/siwc_kit/py.typed"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "tsc -p vendor/local && tsc -p vendor/react && tsc -p tsconfig.json && node scripts/build-assets.mjs",
+    "typecheck": "tsc -p vendor/local --noEmit && tsc -p vendor/react --noEmit && tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test vendor/local/test/*.test.mjs test/*.test.mjs",
+    "test:starter": "node scripts/verify-starter.mjs",
+    "vendor:check": "node scripts/check-vendor.mjs",
+    "prepack": "npm run build",
+    "test:desktop": "node scripts/verify-starter.mjs --desktop",
+    "test:python": "python3 -m unittest discover -s python/tests -v",
+    "test:python-starter": "node scripts/verify-python.mjs",
+    "package:release": "node scripts/package-release.mjs"
+  },
+  "dependencies": {
+    "jose": "6.1.0",
+    "openai": "7.21.0",
+    "proper-lockfile": "4.1.2"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "peerDependenciesMeta": {
+    "react": {
+      "optional": true
+    },
+    "react-dom": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/proper-lockfile": "4.1.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "esbuild": "0.28.2",
+    "playwright": "1.62.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bobbybacklogs/siwc-kit.git"
+  },
+  "homepage": "https://github.com/bobbybacklogs/siwc-kit#readme",
+  "bugs": {
+    "url": "https://github.com/bobbybacklogs/siwc-kit/issues"
+  }
+}

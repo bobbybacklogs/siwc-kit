@@ -1,0 +1,10 @@
+node_modules/
+dist/
+dist-electron/
+.DS_Store
+.env
+.env.*
+chatgpt-auth*.json
+chatgpt-host*.json
+*.log
+

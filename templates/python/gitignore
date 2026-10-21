@@ -1,0 +1,10 @@
+.venv/
+.runtime/
+__pycache__/
+*.egg-info/
+.env
+.env.*
+.DS_Store
+*.log
+chatgpt-auth*.json
+chatgpt-host*.json

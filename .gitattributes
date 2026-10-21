@@ -1,0 +1,4 @@
+# Preserve the pinned upstream source and license/notice text verbatim.
+vendor/** -whitespace
+THIRD_PARTY_NOTICES.md -whitespace
+python/THIRD_PARTY_NOTICES.md -whitespace
